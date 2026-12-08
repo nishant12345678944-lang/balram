@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Of Trading/Learning – Master Stock Market</title>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1807713963777530');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1807713963777530&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #dff1ff 0%, #b8e2ff 40%, #a4d7ff 100%);
+      color: #0a2c4e;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .landing-card {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(0, 150, 255, 0.35);
+      border-radius: 48px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 90, 160, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+      transition: all 0.2s;
+    }
+
+    /* header */
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .logo-img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      border-radius: 24px;
+      background: #ffffff;
+      padding: 8px;
+      box-shadow: 0 10px 20px -5px rgba(0, 140, 255, 0.45), 0 0 0 2px rgba(100, 190, 255, 0.5);
+      transition: transform 0.2s;
+    }
+    .logo-img:hover {
+      transform: scale(1.02);
+    }
+    .brand h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #003366 0%, #0077cc 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+    .brand h1 span {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #1a6fa8;
+      -webkit-text-fill-color: #1a6fa8;
+      background: none;
+      margin-top: 4px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 60, 60, 0.12);
+      border: 1.5px solid #ff3b3b;
+      padding: 0.6rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+      color: #c92a2a;
+      box-shadow: 0 0 18px rgba(255, 60, 60, 0.25);
+      backdrop-filter: blur(4px);
+      animation: livePulse 2s infinite;
+    }
+    .live-dot {
+      width: 12px;
+      height: 12px;
+      background: #ff3b3b;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #ff3b3b;
+      animation: dotBlink 1.2s infinite;
+    }
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    @keyframes livePulse {
+      0%, 100% { box-shadow: 0 0 18px rgba(255, 70, 70, 0.25); }
+      50% { box-shadow: 0 0 28px rgba(255, 70, 70, 0.55); }
+    }
+
+    .tagline {
+      background: rgba(0, 180, 255, 0.1);
+      border-left: 5px solid #0099ff;
+      padding: 0.9rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #005c99;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tagline i {
+      font-size: 1.6rem;
+      font-style: normal;
+    }
+
+    /* hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 1rem 0;
+    }
+    .hero h2 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(to right, #003366, #0077be);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      max-width: 850px;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      color: #2a577d;
+      max-width: 700px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* 3400+ reviews badge */
+    .review-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: rgba(255, 215, 0, 0.12);
+      border: 1.5px solid #f5b800;
+      padding: 0.8rem 2.2rem;
+      border-radius: 60px;
+      margin: 1.2rem 0 2rem;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 0 22px rgba(245, 180, 0, 0.25);
+    }
+    .review-stars {
+      color: #e6a800;
+      letter-spacing: 3px;
+      font-size: 1.4rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 6px #ffb300);
+    }
+    .review-text {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #7a5c00;
+    }
+    .review-text strong {
+      font-size: 1.4rem;
+      color: #4a3a00;
+      margin-right: 4px;
+    }
+
+    /* join buttons */
+    .join-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      margin: 0.5rem 0 0.6rem;
+    }
+
+    .blink-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 1.1rem 3rem;
+      background: linear-gradient(135deg, #26b5ff, #0066cc);
+      color: white;
+      font-weight: 700;
+      font-size: 1.25rem;
+      border: none;
+      border-radius: 60px;
+      text-decoration: none;
+      box-shadow: 0 12px 28px -6px rgba(0, 100, 200, 0.6), 0 0 0 2px rgba(100, 200, 255, 0.5);
+      transition: all 0.2s ease;
+      animation: blinkPulse 1.8s infinite ease-in-out;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+    .blink-btn:hover {
+      background: linear-gradient(135deg, #3cc4ff, #005bb5);
+      transform: scale(1.02);
+      box-shadow: 0 18px 32px -6px #0077be;
+    }
+    .blink-btn i {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    @keyframes blinkPulse {
+      0% {
+        opacity: 1;
+        box-shadow: 0 12px 28px -6px rgba(0, 110, 210, 0.6), 0 0 0 0 rgba(100, 190, 255, 0.6);
+      }
+      50% {
+        opacity: 0.96;
+        box-shadow: 0 12px 36px -4px #26b5ff, 0 0 0 12px rgba(100, 200, 255, 0.15);
+      }
+      100% {
+        opacity: 1;
+        box-shadow: 0 12px 28px -6px rgba(0, 110, 210, 0.6), 0 0 0 0 rgba(100, 190, 255, 0.6);
+      }
+    }
+    .blink-btn.second {
+      animation-delay: 0.4s;
+      background: linear-gradient(135deg, #4fc3ff, #0072b8);
+      box-shadow: 0 12px 28px -6px rgba(0, 110, 190, 0.6);
+    }
+    .blink-btn.second:hover {
+      background: linear-gradient(135deg, #6ad0ff, #005a99);
+    }
+
+    /* AD AGENCY USERNAME – small, dark, just below buttons */
+    .agency-username {
+      display: block;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #0a2c4e; /* dark blue, almost black-blue */
+      background: rgba(0, 40, 80, 0.07);
+      padding: 0.45rem 1.4rem;
+      border-radius: 40px;
+      margin: 0.3rem auto 0.9rem;
+      width: fit-content;
+      border: 1px solid rgba(0, 70, 140, 0.25);
+      box-shadow: 0 2px 6px rgba(0, 30, 60, 0.08);
+    }
+    .agency-username i {
+      font-style: normal;
+      margin-right: 6px;
+      opacity: 0.9;
+    }
+
+    /* features */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.8rem;
+      margin: 3rem 0 1.5rem;
+      width: 100%;
+    }
+    .feature-card {
+      background: rgba(255, 255, 255, 0.6);
+      border: 1px solid rgba(0, 150, 255, 0.25);
+      border-radius: 28px;
+      padding: 1.8rem 1.5rem;
+      text-align: left;
+      transition: all 0.2s;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 10px 18px -8px rgba(0, 90, 150, 0.15);
+    }
+    .feature-card:hover {
+      border-color: #26b5ff;
+      background: rgba(255, 255, 255, 0.85);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 28px -12px rgba(0, 120, 200, 0.35);
+    }
+    .feature-icon {
+      font-size: 2.4rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+    .feature-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: #003366;
+    }
+    .feature-card p {
+      color: #2b557a;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* trust row */
+    .trust-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 2rem 0 0.5rem;
+      font-size: 0.9rem;
+      color: #1e4d73;
+      border-top: 1px solid rgba(0, 100, 180, 0.15);
+      padding-top: 2rem;
+    }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+    }
+    .trust-item i {
+      color: #0077be;
+      font-style: normal;
+      font-weight: 700;
+    }
+    .telegram-link {
+      color: #0066aa;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(0, 100, 180, 0.5);
+      font-weight: 600;
+    }
+    .telegram-link:hover {
+      color: #004488;
+      border-bottom-style: solid;
+    }
+
+    .footer-note {
+      font-size: 0.8rem;
+      color: #4f7a9e;
+      text-align: center;
+      margin-top: 1.8rem;
+    }
+
+    /* responsiveness */
+    @media (max-width: 800px) {
+      .header-row {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      .brand {
+        flex-direction: column;
+        text-align: center;
+      }
+      .header-right {
+        justify-content: center;
+        flex-direction: column;
+        width: 100%;
+      }
+      .live-badge {
+        width: fit-content;
+      }
+    }
+    @media (max-width: 700px) {
+      .landing-card { padding: 1.8rem 1.2rem; border-radius: 32px; }
+      .brand h1 { font-size: 1.9rem; }
+      .hero h2 { font-size: 2rem; }
+      .hero p { font-size: 1.1rem; }
+      .blink-btn { padding: 0.9rem 1.8rem; font-size: 1.1rem; }
+      .join-buttons { gap: 1.2rem; }
+      .logo-img { width: 70px; height: 70px; }
+      .review-badge { padding: 0.6rem 1.2rem; }
+      .review-text { font-size: 0.95rem; }
+      .review-text strong { font-size: 1.2rem; }
+      .agency-username { font-size: 0.75rem; padding: 0.35rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="landing-card">
+    <!-- Header: Logo + Title + Live + Telegram -->
+    <div class="header-row">
+      <div class="brand">
+        <img class="logo-img" src="https://i.ibb.co/5bs2zmS/logo.png" alt="School Of Trading/Learning logo" title="School Of Trading/Learning">
+        <h1>School Of Trading/Learning <span>📈 Master the markets</span></h1>
+      </div>
+      <div class="header-right">
+        <!-- LIVE badge -->
+        <div class="live-badge">
+          <span class="live-dot"></span>
+          LIVE
+        </div>
+        <div class="tagline">
+          <i>📢</i> Free Telegram community
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <h2>Learn Trading. Build Confidence. Trade Smart.</h2>
+      <p>Join our Telegram channel for daily market analysis, live sessions, and proven strategies — completely free.</p>
+
+      <!-- 3400+ reviews badge ABOVE join buttons -->
+      <div class="review-badge">
+        <span class="review-stars">★★★★★</span>
+        <span class="review-text"><strong>3,400+</strong> traders trust us</span>
+      </div>
+
+      <!-- Two blinking JOIN buttons -->
+      <div class="join-buttons">
+        <a href="https://t.me/+hrG6UhnYptI3Njhl" target="_blank" rel="noopener noreferrer" class="blink-btn">
+          <i>✈️</i> Join Telegram
+        </a>
+        <a href="https://t.me/+hrG6UhnYptI3Njhl" target="_blank" rel="noopener noreferrer" class="blink-btn second">
+          <i>🚀</i> Join Channel
+        </a>
+      </div>
+
+      <!-- AD AGENCY USERNAME – small, dark, under the join buttons -->
+      <div class="agency-username">
+        <i>📣</i> @Finacewithnr
+      </div>
+
+      <p style="font-size: 0.9rem; color: #2a6a9e; margin-top: 0.2rem; font-weight: 500;">
+        ⚡ Over 12,000+ traders already inside
+      </p>
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+      <div class="feature-card">
+        <span class="feature-icon">📊</span>
+        <h3>Live Market Analysis</h3>
+        <p>Daily pre-market and post-market breakdowns for stocks, indices, and crypto.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🧠</span>
+        <h3>Smart Money Concepts</h3>
+        <p>Learn price action, supply & demand, liquidity, and institutional order flow.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">⚡</span>
+        <h3>Real‑time Alerts</h3>
+        <p>Get notified about key breakouts, reversals, and high‑probability setups.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🎓</span>
+        <h3>Beginner to Pro</h3>
+        <p>Step‑by‑step courses, risk management, and trading psychology guides.</p>
+      </div>
+    </div>
+
+    <!-- Trust / community line -->
+    <div class="trust-row">
+      <div class="trust-item"><i>✅</i> 100% Free</div>
+      <div class="trust-item"><i>✅</i> Daily Insights</div>
+      <div class="trust-item"><i>✅</i> Expert Mentors</div>
+      <div class="trust-item">
+        <i>🔗</i> 
+        <a href="https://t.me/+hrG6UhnYptI3Njhl" class="telegram-link" target="_blank">t.me/SchoolOfTrading</a>
+      </div>
+    </div>
+
+    <!-- small footer -->
+    <div class="footer-note">
+      School Of Trading/Learning — educational purposes only. Trading involves risk.
+    </div>
+  </div>
+</body>
+</html>
